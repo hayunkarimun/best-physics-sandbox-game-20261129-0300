@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics Playground — Bridge Builder</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1c2b3a;
+    font-family: Verdana, Geneva, sans-serif; }
+  #toolbar { position: fixed; top: 0; left: 0; right: 0; height: 64px; z-index: 5;
+    display: flex; align-items: center; gap: 8px; padding: 0 14px;
+    background: #22374d; color: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+  #toolbar h1 { font-size: 20px; margin: 0 10px 0 0; white-space: nowrap; }
+  #toolbar h1 span { color: #ffd166; }
+  #toolbar .group { display: flex; gap: 6px; align-items: center; border-left: 1px solid #3d5a76;
+    padding-left: 10px; }
+  #toolbar .label { font-size: 11px; color: #9fb8cc; text-transform: uppercase; }
+  button { font: 600 12px Verdana, sans-serif; padding: 8px 9px; border: 0; border-radius: 8px;
+    background: #3d5a76; color: #fff; cursor: pointer; white-space: nowrap; }
+  button:hover { background: #4d6f8e; }
+  button.active { background: #2ecc71; color: #06281a; }
+  button.go { background: #e67e22; }
+  button.go:hover { background: #f39c12; }
+  button.danger { background: #c0392b; }
+  #help { display: none; }
+  #game { position: fixed; inset: 64px 0 0 0; width: 100%; height: calc(100% - 64px);
+    display: block; touch-action: none; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="toolbar">
+  <h1>🌉 Physics <span>Playground</span></h1>
+  <div class="group"><span class="label">Build</span>
+    <button data-tool="beam" class="active">🔨 Beam (B)</button>
+    <button data-tool="joint">⚫ Joint (J)</button>
+    <button data-tool="erase">🧽 Erase (E)</button>
+  </div>
+  <div class="group"><span class="label">Material</span>
+    <button data-material="wood" class="active">Wood 10</button>
+    <button data-material="steel">Steel 25</button>
+  </div>
+  <div class="group"><span class="label">Test</span>
+    <button id="send-car" class="go">🚗 Send Car (V)</button>
+    <button id="send-truck" class="go">🚚 Truck (T)</button>
+    <button id="drop-crate">📦 Crate</button>
+  </div>
+  <div class="group">
+    <button id="pause">⏸</button>
+    <button id="clear" class="danger">Clear</button>
+  </div>
+  <span id="help">Triangles hold — flat lines snap!</span>
+</div>
+<canvas id="game" width="1280" height="720" aria-label="Physics Playground: build a bridge across the river and drive vehicles over it"></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
